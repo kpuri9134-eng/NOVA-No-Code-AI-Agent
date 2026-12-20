@@ -1,229 +1,128 @@
-# NOVA - No-Code Virtual Agents Platform
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&duration=2800&pause=900&color=A855F7&background=00000000&center=true&vCenter=true&width=700&lines=%E2%9A%A1+Visual+n8n-Style+AI+Workflow+Builder;%F0%9F%A4%96+Drag+%E2%80%A2+Connect+%E2%80%A2+Automate+%E2%80%A2+Deploy;%F0%9F%94%8C+Custom+REST+APIs+%2B+OpenAI+%2B+Maps+%2B+Weather;%F0%9F%92%BB+Export+Clean+JSON%2C+JS%2C+TS+%26+Python+Code" alt="NOVA Animated Typing" />
+</p>
+<p align="center">
+  <img src="/public/logo.svg" alt="NOVA Logo" width="160" />
+</p>
+
+<h1 align="center">NOVA — No-Code Virtual Agents Platform</h1>
 
 <p align="center">
-  <img src="/public/logo.svg" alt="NOVA Logo" width="200" />
+  Build, connect, and test AI agents visually — inspired by n8n-style workflow automation. Draw your logic, plug in your API keys, preview in real time, and export clean JSON/code in minutes.
 </p>
 
 <p align="center">
-  <a href="https://github.com/yourusername/NOVA">
-    <img src="https://img.shields.io/badge/GitHub-NOVA-blue?style=for-the-badge&logo=github" alt="GitHub">
-  </a>
-  <a href="https://vercel.com">
-    <img src="https://img.shields.io/badge/Deploy-Vercel-black?style=for-the-badge&logo=vercel" alt="Vercel">
+  <a href="https://github.com/kpuri9134-eng/NOVA--No-Code-AI-Assistance">
+    <img src="https://img.shields.io/badge/GitHub-NOVA-181717?style=for-the-badge&logo=github" alt="GitHub" />
   </a>
   <a href="https://nextjs.org">
-    <img src="https://img.shields.io/badge/Built-Next.js-black?style=for-the-badge&logo=next.js" alt="Next.js">
+    <img src="https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge&logo=next.js" alt="Next.js" />
+  </a>
+  <a href="https://convex.dev">
+    <img src="https://img.shields.io/badge/Convex-Backend-F37021?style=for-the-badge&logo=convex&logoColor=white" alt="Convex" />
+  </a>
+  <a href="https://tailwindcss.com">
+    <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
+  </a>
+  <a href="https://vercel.com">
+    <img src="https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel" alt="Vercel" />
   </a>
 </p>
 
-## 🚀 Features
+---<!-- Animated Typing Header -->
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=26&duration=3000&pause=1000&color=7C3AED&center=true&vCenter=true&width=650&lines=NOVA+%E2%80%94+No-Code+AI+Agents+Platform;Drag+%E2%80%A2+Connect+%E2%80%A2+Automate+%E2%80%A2+Deploy;Built+with+Next.js%2C+Convex%2C+Clerk+%26+Tailwind" alt="NOVA Typing SVG" />
+</p>
 
-NOVA is a powerful no-code platform for creating AI virtual agents with real-time capabilities:
+<!-- Animated Waving Header -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:4c1d95,100:7c3aed&height=120&section=header&animation=fadeIn" width="100%" />
+</p>
 
-### Core Features
-- **Visual Agent Builder** - Drag-and-drop interface to create agent workflows
-- **Multiple Node Types** - Start, End, LLM, API, If/Else, While Loop, User Approval
-- **Real-time Preview** - Test your agents instantly in an interactive chat interface
+## ✨ Overview
 
-### API Integrations
-- **Weather API** - Real-time weather data (OpenWeatherMap or Open-Meteo for free)
-- **Google Maps API** - Directions, geocoding, places search
-- **Custom API Support** - Connect to any REST API with your own API keys
+**NOVA** is a full-stack, no-code platform for designing and running **AI Virtual Agents** using a visual node-based canvas. Instead of writing complex orchestration scripts from scratch, users can drag and connect workflow nodes (Start, End, LLM, API, If/Else, While Loop, For Loop, and User Approval), attach custom REST APIs and API keys, test the agent inside a live chat preview, and export the generated workflow code.
 
-### Media Generation
-- **Image Generation** - DALL-E 3 integration with usage limits
-- **Video Generation** - Like Gemini's 2-3 video limit per day
-- **Audio/TTS Generation** - Text-to-speech with OpenAI TTS
-
-### Developer Features
-- **Code Generation** - Generate JavaScript, Python, or TypeScript code from your agent flow
-- **Copy & Download** - Easy copy-paste or download generated code
-- **API Key Management** - Per-agent API keys stored locally in browser
+---
 
 ## 📸 Screenshots
 
-![Agent Builder](https://via.placeholder.com/800x400?text=Agent+Builder)
-![Preview Modal](https://via.placeholder.com/800x400?text=Agent+Preview)
-![API Keys Settings](https://via.placeholder.com/800x400?text=API+Keys+Settings)
+| Authentication (Clerk) | Dashboard & Credits |
+| :---: | :---: |
+<img width="1920" height="1080" alt="Screenshot (840)" src="https://github.com/user-attachments/assets/bf0817ea-5505-4b32-b83f-420c18f198ae" />
 
+
+| My Agents Workspace | Visual Workflow Builder |
+| :---: | :---: |
+<img width="1920" height="1080" alt="Screenshot (843)" src="https://github.com/user-attachments/assets/bd630f1d-6cba-4d1f-8340-214f7c3938ea" />
+
+
+<p align="left">
+  <b>Live Agent Preview & Chat Interface</b><br />
+  <img width="1920" height="1080" alt="Screenshot (844)" src="https://github.com/user-attachments/assets/2d189994-f192-4f20-9223-d703e22b7ac3" />
+
+
+</p>
+<p align="left">
+  <b>Main Dashboard</b>
+ <img width="1920" height="1080" alt="Screenshot (842)" src="https://github.com/user-attachments/assets/b6b3ea19-1ff3-4f0d-b2dd-5e9ede2b87d0" />
+
+</p>
+
+---
+
+## 🚀 Key Features
+
+### 🧩 Visual Workflow Builder
+* **Drag-and-Drop Canvas** — Design n8n-style agent flows visually with React Flow.
+* **Control & Logic Nodes** — Includes `Start`, `End`, `If/Else`, `While Loop`, `For Loop`, `LLM`, `API`, and `User Approval`.
+* **Live State & Configuration** — Configure agent instructions, chat history toggle, model selection, and API keys from the right-hand inspector panel.
+
+### 📊 Dashboard & Workspace
+* **Real-Time Metrics** — Track available credits, saved agents, chat messages, notifications, media jobs, and live Convex tables.
+* **Authentication & Credits** — Secure Google & email sign-in powered by Clerk, with credit management and upgrade flows.
+
+### 🔌 API & Media Integrations
+* **Weather API** — Real-time weather lookups (OpenWeatherMap / Open-Meteo).
+* **Google Maps API** — Directions, geocoding, and places search.
+* **Custom REST API Node** — Connect any external API using your own API keys.
+* **Media Generation** — Image generation (DALL·E 3), video generation, and Text-to-Speech (OpenAI TTS) with usage limits.
+
+### 💻 Developer-Friendly Exports
+* **JSON Workflows** — Clean, structured node-and-edge JSON representations for every agent.
+* **Multi-Language Code Generation** — Generate, copy, or download JavaScript, Python, or TypeScript code directly from your visual flow.
+* **Per-Agent API Key Management** — Configure and save keys per workflow directly in the builder.
+
+---
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%" />
+</p>
 ## 🛠️ Tech Stack
 
-- **Frontend**: Next.js 15, React 19, TypeScript
-- **Styling**: Tailwind CSS, Shadcn UI
-- **Backend**: Convex (Serverless functions & database)
-- **Authentication**: Clerk
-- **Payments**: Razorpay
-- **Hosting**: Vercel
+| Layer | Technology |
+| :--- | :--- |
+| **Frontend** | Next.js 15, React 19, TypeScript |
+| **Styling & UI** | Tailwind CSS, Shadcn UI |
+| **Backend & Database** | Convex (Serverless functions & real-time tables) |
+| **Authentication** | Clerk (Google OAuth & Email) |
+| **Payments** | Razorpay |
+| **Deployment** | Vercel |
+
+---
 
 ## 🚦 Getting Started
 
 ### Prerequisites
-- Node.js 18+ 
-- npm or yarn
-- Git
+* **Node.js** 18+
+* **npm** or **yarn**
+* **Git**
 
-### Installation
+<p align="center">
+  <img src="https://img.shields.io/github/stars/kpuri9134-eng/NOVA--No-Code-AI-Assistance?style=for-the-badge&color=7c3aed" />
+  <img src="https://img.shields.io/github/forks/kpuri9134-eng/NOVA--No-Code-AI-Assistance?style=for-the-badge&color=2563eb" />
+  <img src="https://img.shields.io/github/issues/kpuri9134-eng/NOVA--No-Code-AI-Assistance?style=for-the-badge&color=ec4899" />
+</p>
 
-1. Clone the repository:
-```bash
-git clone https://github.com/yourusername/NOVA.git
-cd NOVA
-```
-
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Set up environment variables:
-```bash
-cp .env.local.example .env.local
-```
-
-Edit `.env.local` with your credentials:
-```env
-# OpenAI
-OPENAI_API_KEY=sk-...
-
-# Convex
-NEXT_PUBLIC_CONVEX_DEPLOYMENT_URL=your_convex_url
-CONVEX_DEPLOY_KEY=your_convex_key
-
-# Clerk Authentication
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
-CLERK_SECRET_KEY=sk_test_...
-
-# Razorpay Payments
-RAZORPAY_KEY_ID=your_razorpay_id
-RAZORPAY_KEY_SECRET=your_razorpay_secret
-```
-
-4. Run the development server:
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) to see your NOVA instance.
-
-## 📖 Usage Guide
-
-### Creating Your First Agent
-
-1. Go to the dashboard and click "Create New Agent"
-2. Give your agent a name (e.g., "Weather Assistant")
-3. Add API keys in the Settings tab if needed
-4. Build your workflow using the visual builder:
-   - Add nodes from the left sidebar
-   - Configure each node in the right panel
-   - Connect nodes to define the flow
-
-### Configuring API Keys
-
-1. Open your agent in the builder
-2. Go to the "API Keys" tab in the right panel
-3. Add your API keys for the services you want to use:
-   - **OpenWeatherMap** - Free weather data (or use Open-Meteo for free)
-   - **Google Maps** - Directions, geocoding, places
-   - **OpenAI** - GPT, DALL-E, TTS
-   - **Replicate** - Video generation AI
-
-4. Click "Save API Keys"
-
-### Testing Your Agent
-
-1. Click the "Preview" button in the top right
-2. Chat with your agent in the preview modal
-3. Try commands like:
-   - "What's the weather in New York?"
-   - "Create an image of a sunset"
-   - "Make a video of a flying bird"
-   - Any other custom queries
-
-### Generating Code
-
-1. Click "Custom Code" in the top right of the builder
-2. Select your preferred language (JavaScript, Python, TypeScript)
-3. Click "Generate" to generate code from your agent flow
-4. Copy or download the generated code
-
-## 🔧 API Endpoints
-
-NOVA provides the following API endpoints:
-
-| Endpoint | Description |
-|----------|-------------|
-| `/api/weather` | Get real-time weather data |
-| `/api/maps` | Google Maps (directions, geocoding) |
-| `/api/video` | Generate videos (with limits) |
-| `/api/audio` | Generate audio/TTS (with limits) |
-| `/api/custom-api` | Call any REST API |
-| `/api/openai` | OpenAI GPT & DALL-E |
-
-## 📝 Example Agents
-
-### Weather Agent
-```json
-{
-  "name": "Weather Assistant",
-  "nodes": [
-    { "type": "start" },
-    { "type": "llm", "config": { "prompt": "Extract the city from user input" } },
-    { "type": "api", "config": { "apiUrl": "/api/weather" } },
-    { "type": "end" }
-  ]
-}
-```
-
-### Trip Planner Agent
-```json
-{
-  "name": "Trip Planner",
-  "nodes": [
-    { "type": "start" },
-    { "type": "llm", "config": { "prompt": "Extract origin and destination" } },
-    { "type": "api", "config": { "apiUrl": "/api/maps", "action": "directions" } },
-    { "type": "end" }
-  ]
-}
-```
-
-## 🚢 Deployment
-
-### Vercel (Recommended)
-
-1. Push your code to GitHub
-2. Import the project in Vercel
-3. Add environment variables
-4. Deploy!
-
-### Docker
-
-```bash
-docker build -t nova-app .
-docker run -p 3000:3000 nova-app
-```
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- [Next.js](https://nextjs.org)
-- [Convex](https://convex.dev)
-- [Clerk](https://clerk.com)
-- [Shadcn UI](https://ui.shadcn.com)
-- [Tailwind CSS](https://tailwindcss.com)
-
----
-
-<p align="center">Made with ❤️ using NOVA</p>
-
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:7c3aed,50:4c1d95,100:0f172a&height=120&section=footer&animation=fadeIn" width="100%" />
+</p>
