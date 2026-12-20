@@ -89,6 +89,37 @@ function formatApiResponse(data: any) {
   return typeof data === "string" ? data : JSON.stringify(data, null, 2);
 }
 
+async function parseResponsePayload(response: Response) {
+  const contentType = response.headers.get("content-type") || "";
+  const rawText = await response.text();
+
+  if (!rawText.trim()) {
+    return {
+      payload: null,
+      rawText,
+      contentType,
+    };
+  }
+
+  if (contentType.includes("application/json")) {
+    try {
+      return {
+        payload: JSON.parse(rawText),
+        rawText,
+        contentType,
+      };
+    } catch {
+      throw new Error("Preview API returned invalid JSON.");
+    }
+  }
+
+  return {
+    payload: { raw: rawText },
+    rawText,
+    contentType,
+  };
+}
+
 async function runPreviewApiNode(node: ToolNode, prompt: string) {
   const apiUrl = String(node.config?.apiUrl || "");
   const configuredMethod = String(node.config?.method || "GET").toUpperCase();
@@ -184,9 +215,19 @@ async function runPreviewApiNode(node: ToolNode, prompt: string) {
         }),
       });
 
-  const payload = await response.json();
+  const { payload, contentType } = await parseResponsePayload(response);
   if (!response.ok) {
-    throw new Error(payload?.error || payload?.details || "Failed to call API");
+    throw new Error(
+      payload?.error ||
+        payload?.details ||
+        (contentType.includes("application/json")
+          ? "Failed to call API"
+          : "Preview API returned a non-JSON error response.")
+    );
+  }
+
+  if (!payload) {
+    throw new Error("Preview API returned an empty response.");
   }
 
   return formatApiResponse(payload.data ?? payload);
@@ -304,7 +345,12 @@ const AgentTestModal = ({
                 }),
               });
 
-              const data = await response.json();
+              const { payload } = await parseResponsePayload(response);
+              if (!response.ok) {
+                throw new Error(payload?.error || "Failed to get preview response");
+              }
+
+              const data = payload || {};
               return (
                 data.message ||
                 "I received your message. In a production environment, I would process this using your configured agent workflow and tools."

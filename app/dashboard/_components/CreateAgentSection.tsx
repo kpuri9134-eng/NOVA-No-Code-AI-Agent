@@ -45,8 +45,8 @@ const CreateAgentSection = () => {
       }
       if (!userDetail?._id) {
         toast({
-          title: "Not authenticated",
-          description: "Please log in to create agents",
+          title: "Profile still loading",
+          description: "Your Convex profile is still syncing. Please wait a moment and try again.",
           variant: "destructive",
         })
         return
@@ -116,7 +116,7 @@ const CreateAgentSection = () => {
           className="gap-2 px-8 py-6 text-lg rounded-2xl border-2 border-violet-200 hover:border-violet-400 hover:bg-gradient-to-r hover:from-violet-50 hover:to-purple-50 transition-all hover:shadow-lg hover:shadow-purple-500/20"
         >
           <Eye className="h-5 w-5" />
-          Preview
+          NOVA AI Assistant
         </Button>
 
         {/* Create Button - Enhanced Styling */}

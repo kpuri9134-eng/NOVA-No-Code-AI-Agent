@@ -9,6 +9,14 @@ export interface Agent {
   name: string;
   published?: boolean;
   userId: string;
+  createdAt?: number;
+  updatedAt?: number;
+  toolCount?: number;
+  customTools?: Array<{
+    id: string;
+    name: string;
+    description: string;
+  }>;
 }
 
 /**

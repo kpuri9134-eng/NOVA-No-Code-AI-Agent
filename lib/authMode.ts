@@ -5,9 +5,10 @@ export const clerkPublishableKey =
 
 const hasPublicClerkConfig = clerkPublishableKey.length > 0
 
-export const isClerkEnabled =
-  explicitClerkToggle === "true" ||
-  (explicitClerkToggle !== "false" && hasPublicClerkConfig)
+const allowGuestModeOverride =
+  process.env.NODE_ENV !== "production" && explicitClerkToggle === "false"
+
+export const isClerkEnabled = hasPublicClerkConfig && !allowGuestModeOverride
 
 export const localGuestProfile = {
   name: "Local Developer",

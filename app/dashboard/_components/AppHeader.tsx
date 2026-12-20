@@ -1,14 +1,31 @@
-// AppHeader.tsx
 "use client"
 
-import { Search } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { useClerk } from "@clerk/nextjs"
+import { Bot, Coins, LogOut, Search, UserCircle2 } from "lucide-react"
+import { useContext, useState } from "react"
 import { Input } from "@/components/ui/input"
 import NotificationBell from "./NotificationBell"
 import { isClerkEnabled } from "@/lib/authMode"
+import { UserDetailContext } from "@/context/UserDetailsContext"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 type AuthenticatedUserSeed = {
   name: string
   email: string
+}
+
+function getInitials(displayName: string) {
+  const nameParts = displayName.trim().split(/\s+/).filter((part: string) => part.length > 0)
+  return nameParts.slice(0, 2).map((part: string) => part[0]?.toUpperCase()).join("") || "U"
 }
 
 function GuestUserBadge() {
@@ -19,29 +36,87 @@ function GuestUserBadge() {
   )
 }
 
-function AuthenticatedUserBadge({
+function ClerkUserMenu({
   initialUser,
 }: {
   initialUser: AuthenticatedUserSeed | null
 }) {
-  const displayName = initialUser?.name?.trim() || initialUser?.email || "User"
-  const initials = displayName
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("") || "U"
+  const router = useRouter()
+  const { signOut } = useClerk()
+  const { userDetail } = useContext(UserDetailContext)
+  const [isSigningOut, setIsSigningOut] = useState(false)
+
+  const displayName = userDetail?.name?.trim() || initialUser?.name?.trim() || initialUser?.email || "User"
+  const email = userDetail?.email || initialUser?.email || "No email"
+  const initials = getInitials(displayName)
+  const credits = userDetail?.token ?? 0
+
+  const handleSignOut = async () => {
+    try {
+      setIsSigningOut(true)
+      await signOut({ redirectUrl: "/sign-in" })
+    } finally {
+      setIsSigningOut(false)
+    }
+  }
 
   return (
-    <div className="flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-white">
-      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500/80 text-xs font-semibold">
-        {initials}
-      </div>
-      <div className="hidden text-left md:block">
-        <p className="max-w-40 truncate text-sm font-medium">{displayName}</p>
-        <p className="max-w-40 truncate text-xs text-slate-300">{initialUser?.email}</p>
-      </div>
-    </div>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          className="flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-2.5 py-1.5 text-left text-white transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+        >
+          <Avatar size="lg" className="border border-white/20">
+            <AvatarFallback className="bg-amber-500/80 text-xs font-semibold text-white">
+              {initials}
+            </AvatarFallback>
+          </Avatar>
+          <div className="hidden min-w-0 md:block">
+            <p className="max-w-40 truncate text-sm font-medium">{displayName}</p>
+            <p className="max-w-44 truncate text-xs text-slate-300">{email}</p>
+          </div>
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-72">
+        <DropdownMenuLabel className="space-y-1">
+          <div className="flex items-start gap-3">
+            <Avatar size="lg">
+              <AvatarFallback className="bg-slate-900 text-white">{initials}</AvatarFallback>
+            </Avatar>
+            <div className="min-w-0">
+              <p className="truncate font-semibold text-slate-900">{displayName}</p>
+              <p className="truncate text-xs font-normal text-slate-500">{email}</p>
+            </div>
+          </div>
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={() => router.push("/dashboard/profile")}>
+          <UserCircle2 />
+          View Profile
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => router.push("/dashboard/ai-agents")}>
+          <Bot />
+          View Agents
+        </DropdownMenuItem>
+        <DropdownMenuItem className="cursor-default">
+          <Coins />
+          Credits: {credits.toLocaleString()}
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          variant="destructive"
+          onSelect={(event) => {
+            event.preventDefault()
+            void handleSignOut()
+          }}
+          disabled={isSigningOut}
+        >
+          <LogOut />
+          {isSigningOut ? "Logging out..." : "Log Out"}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }
 
@@ -72,7 +147,7 @@ export default function AppHeader({
         <div className="flex items-center gap-4">
           <NotificationBell />
           <div className="h-8 w-[1px] bg-white/20"></div>
-          {isClerkEnabled ? <AuthenticatedUserBadge initialUser={initialUser} /> : <GuestUserBadge />}
+          {isClerkEnabled ? <ClerkUserMenu initialUser={initialUser} /> : <GuestUserBadge />}
         </div>
       </div>
     </header>

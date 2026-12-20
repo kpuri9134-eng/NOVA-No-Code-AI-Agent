@@ -225,6 +225,88 @@ function searchGuidelines(query: string): string[] {
   return results;
 }
 
+function extractWeatherLocation(value: string) {
+  const trimmed = value.trim();
+  if (!trimmed) return trimmed;
+  return trimmed
+    .replace(/^(what(?:'s| is)?\s+the\s+)?weather\s+(?:like\s+)?(?:for|in)\s+/i, "")
+    .replace(/^temperature\s+(?:for|in)\s+/i, "")
+    .replace(/^forecast\s+(?:for|in)\s+/i, "")
+    .replace(/^weather\s+/i, "")
+    .trim();
+}
+
+function isCityOnlyPrompt(value: string) {
+  const trimmed = value.trim();
+  if (!trimmed) return false;
+  if (!/^[A-Za-z\s.-]{2,60}$/.test(trimmed)) return false;
+
+  const normalized = trimmed.toLowerCase();
+  const blockedTerms = [
+    "help",
+    "hello",
+    "hi",
+    "hey",
+    "start",
+    "end",
+    "api",
+    "tool",
+    "tools",
+    "node",
+    "nodes",
+    "agent",
+    "agents",
+    "workflow",
+    "workflows",
+    "guide",
+    "guidelines",
+    "create",
+    "build",
+    "tutorial",
+    "approval",
+    "llm",
+  ];
+
+  if (blockedTerms.includes(normalized)) return false;
+  if (/\b(show|how|what|why|when|where|explain|tell|list|create|build)\b/i.test(trimmed)) {
+    return false;
+  }
+
+  return true;
+}
+
+function shouldFetchWeather(prompt: string) {
+  const normalized = prompt.toLowerCase().trim();
+  return (
+    normalized.includes("weather") ||
+    normalized.includes("temperature") ||
+    normalized.includes("forecast") ||
+    isCityOnlyPrompt(prompt)
+  );
+}
+
+function formatWeatherResponse(data: Record<string, any>) {
+  const lines = [
+    `Current weather in ${data.city}, ${data.country}`,
+    `Temperature: ${data.temperature}C`,
+    `Feels like: ${data.feelsLike}C`,
+    `Condition: ${data.description}`,
+    `Humidity: ${data.humidity}%`,
+    `Wind: ${data.windSpeed} m/s`,
+    `Pressure: ${data.pressure} hPa`,
+  ];
+
+  if (data.warning) {
+    lines.push(`Note: ${data.warning}`);
+  }
+
+  if (data.provider) {
+    lines.push(`Source: ${data.provider}`);
+  }
+
+  return lines.join("\n");
+}
+
 function generateLocalResponse(prompt: string): string | null {
   const normalized = prompt.toLowerCase();
   const toolResults = searchTools(normalized);
@@ -322,6 +404,25 @@ function generateLocalResponse(prompt: string): string | null {
   }
 
   return null;
+}
+
+async function parseResponsePayload(response: Response) {
+  const contentType = response.headers.get("content-type") || "";
+  const rawText = await response.text();
+
+  if (!rawText.trim()) {
+    return { payload: null, contentType };
+  }
+
+  if (contentType.includes("application/json")) {
+    try {
+      return { payload: JSON.parse(rawText), contentType };
+    } catch {
+      throw new Error("Preview API returned invalid JSON.");
+    }
+  }
+
+  return { payload: { raw: rawText }, contentType };
 }
 
 const AgentPreviewModal: React.FC<AgentPreviewModalProps> = ({
@@ -454,6 +555,34 @@ const AgentPreviewModal: React.FC<AgentPreviewModalProps> = ({
     persistKeys();
 
     try {
+      if (shouldFetchWeather(currentPrompt)) {
+        const city = extractWeatherLocation(currentPrompt);
+        const weatherResponse = await fetch("/api/weather", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            city,
+            provider: "open-meteo",
+          }),
+        });
+
+        const { payload } = await parseResponsePayload(weatherResponse);
+        if (!weatherResponse.ok || !payload) {
+          throw new Error(payload?.error || "Failed to fetch weather data");
+        }
+
+        const assistantMessage: Message = {
+          id: (Date.now() + 1).toString(),
+          role: "assistant",
+          content: formatWeatherResponse(payload),
+          timestamp: new Date(),
+          type: "text",
+        };
+        setMessages((prev) => [...prev, assistantMessage]);
+        setIsGenerating(false);
+        return;
+      }
+
       const localResponse = generateLocalResponse(currentPrompt);
 
       if (localResponse) {
@@ -492,7 +621,12 @@ Guidelines for users:
         }),
       });
 
-      const data = await response.json();
+      const { payload } = await parseResponsePayload(response);
+      if (!response.ok) {
+        throw new Error(payload?.error || "Failed to get preview response");
+      }
+
+      const data = payload || {};
 
       const isFallback =
         data.provider === "local-fallback" ||
@@ -605,7 +739,7 @@ Guidelines for users:
               </div>
             </div>
             <div className="px-3 py-1 bg-white/10 rounded-full">
-              <span className="text-xs text-white font-medium">Preview</span>
+              <span className="text-xs text-white font-medium">NOVA AI Assistant</span>
             </div>
           </div>
         </div>

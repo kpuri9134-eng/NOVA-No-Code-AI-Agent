@@ -1,93 +1,111 @@
 "use client"
 
-import { useContext, useEffect, useState } from "react"
-import { useMutation } from "convex/react"
+import { useContext, useEffect, useRef } from "react"
+import { useMutation, useQuery } from "convex/react"
 import { useToast } from "@/components/ui/use-toast"
 import { UserDetailContext } from "@/context/UserDetailsContext"
 import { api } from "@/convex/_generated/api"
 import { localGuestProfile, isClerkEnabled } from "@/lib/authMode"
+import { Id } from "@/convex/_generated/dataModel"
 
 type AuthenticatedUserSeed = {
   name: string
   email: string
 }
 
-function GuestUserInitializer() {
-  const { userDetail, setUserDetail } = useContext(UserDetailContext)
-  const [isInitialized, setIsInitialized] = useState(false)
-  const createUserMutation = useMutation(api.user.CreateNewUser)
-  const { toast } = useToast()
-
-  useEffect(() => {
-    if (isInitialized || userDetail?._id) {
-      setIsInitialized(true)
-      return
+function syncUserDetail(
+  setUserDetail: React.Dispatch<
+    React.SetStateAction<{
+      _id?: string
+      name?: string
+      email?: string
+      token?: number
+    } | null>
+  >,
+  user: {
+    _id: Id<"UserTable">
+    name: string
+    email: string
+    token: number
+  }
+) {
+  setUserDetail((previous) => {
+    if (
+      previous?._id === user._id &&
+      previous.name === user.name &&
+      previous.email === user.email &&
+      previous.token === user.token
+    ) {
+      return previous
     }
 
-    const initializeUser = async () => {
-      try {
-        const userData = await createUserMutation(localGuestProfile)
-        if (userData && userData._id) {
-          setUserDetail({
-            _id: userData._id as string,
-            name: userData.name,
-            email: userData.email,
-            token: userData.token,
-          })
-          setIsInitialized(true)
-        }
-      } catch (error) {
-        toast({
-          title: "Guest initialization error",
-          description: error instanceof Error ? error.message : "Failed to initialize guest mode",
-          variant: "destructive",
-        })
-      }
+    return {
+      _id: user._id,
+      name: user.name,
+      email: user.email,
+      token: user.token,
     }
-
-    void initializeUser()
-  }, [createUserMutation, isInitialized, setUserDetail, toast, userDetail?._id])
-
-  return null
+  })
 }
 
-function ClerkUserInitializer({
-  initialUser,
+function ConvexUserInitializer({
+  seedUser,
+  errorTitle,
 }: {
-  initialUser: AuthenticatedUserSeed | null
+  seedUser: AuthenticatedUserSeed | null
+  errorTitle: string
 }) {
-  const { userDetail, setUserDetail } = useContext(UserDetailContext)
-  const [isInitialized, setIsInitialized] = useState(false)
+  const { setUserDetail } = useContext(UserDetailContext)
   const { toast } = useToast()
   const createUserMutation = useMutation(api.user.CreateNewUser)
+  const createAttemptedForEmail = useRef<string | null>(null)
+  const existingUser = useQuery(
+    api.user.GetUserByEmail,
+    seedUser?.email ? { email: seedUser.email } : "skip"
+  )
 
   useEffect(() => {
-    if (!initialUser || isInitialized) return
+    createAttemptedForEmail.current = null
+  }, [seedUser?.email])
 
-    if (userDetail?._id) {
-      setIsInitialized(true)
+  useEffect(() => {
+    if (!seedUser?.email) {
       return
     }
+
+    if (existingUser === undefined) {
+      return
+    }
+
+    if (existingUser) {
+      syncUserDetail(setUserDetail, existingUser)
+      return
+    }
+
+    if (createAttemptedForEmail.current === seedUser.email) {
+      return
+    }
+
+    createAttemptedForEmail.current = seedUser.email
 
     const initializeUser = async () => {
       try {
         const userData = await createUserMutation({
-          name: initialUser.name,
-          email: initialUser.email,
+          name: seedUser.name,
+          email: seedUser.email,
         })
 
-        if (userData && userData._id) {
-          setUserDetail({
-            _id: userData._id as string,
+        if (userData?._id) {
+          syncUserDetail(setUserDetail, {
+            _id: userData._id as Id<"UserTable">,
             name: userData.name,
             email: userData.email,
             token: userData.token,
           })
-          setIsInitialized(true)
         }
       } catch (error) {
         toast({
-          title: "Initialization error",
+          title: errorTitle,
           description: error instanceof Error ? error.message : "Failed to initialize user",
           variant: "destructive",
         })
@@ -95,7 +113,7 @@ function ClerkUserInitializer({
     }
 
     void initializeUser()
-  }, [createUserMutation, initialUser, isInitialized, setUserDetail, toast, userDetail?._id])
+  }, [createUserMutation, errorTitle, existingUser, seedUser, setUserDetail, toast])
 
   return null
 }
@@ -106,8 +124,14 @@ export default function UserInitializer({
   initialUser?: AuthenticatedUserSeed | null
 }) {
   return isClerkEnabled ? (
-    <ClerkUserInitializer initialUser={initialUser ?? null} />
+    <ConvexUserInitializer
+      seedUser={initialUser ?? null}
+      errorTitle="Initialization error"
+    />
   ) : (
-    <GuestUserInitializer />
+    <ConvexUserInitializer
+      seedUser={localGuestProfile}
+      errorTitle="Guest initialization error"
+    />
   )
 }

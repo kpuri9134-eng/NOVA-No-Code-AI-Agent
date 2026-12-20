@@ -2,6 +2,25 @@ import { NextResponse } from 'next/server';
 
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 
+async function parseUpstreamJson(response: Response) {
+  const contentType = response.headers.get("content-type") || "";
+  const rawText = await response.text();
+
+  if (!rawText.trim()) {
+    throw new Error("OpenAI returned an empty response.");
+  }
+
+  if (!contentType.includes("application/json")) {
+    throw new Error(`OpenAI returned non-JSON content (${response.status}).`);
+  }
+
+  try {
+    return JSON.parse(rawText);
+  } catch {
+    throw new Error("OpenAI returned invalid JSON.");
+  }
+}
+
 function createLocalFallbackReply(prompt: string, systemPrompt?: string) {
   const normalized = prompt.toLowerCase();
   const hasBuildIntent =
@@ -56,7 +75,7 @@ export async function POST(req: Request) {
         }),
       });
 
-      const data = await response.json();
+      const data = await parseUpstreamJson(response);
 
       if (!response.ok) {
         return NextResponse.json(
@@ -119,7 +138,7 @@ export async function POST(req: Request) {
         }),
       });
 
-      const data = await response.json();
+      const data = await parseUpstreamJson(response);
 
       if (!response.ok) {
         return NextResponse.json(

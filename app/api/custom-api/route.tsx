@@ -26,6 +26,7 @@ interface CustomApiPayload {
 export async function POST(req: Request) {
   try {
     const body: CustomApiPayload = await req.json();
+    const requestUrl = new URL(req.url);
     
     // OpenWeatherMap Special Handling ✅
     if (!body.url) {
@@ -44,7 +45,7 @@ export async function POST(req: Request) {
     }
 
     if (body.url.includes('openweathermap.org')) {
-      return handleOpenWeatherRequest(body);
+      return handleOpenWeatherRequest(body, requestUrl.origin);
     }
 
     return handleGeneralProxy(body);
@@ -57,7 +58,7 @@ export async function POST(req: Request) {
   }
 }
 
-async function handleOpenWeatherRequest(body: CustomApiPayload) {
+async function handleOpenWeatherRequest(body: CustomApiPayload, origin: string) {
   const { city, url } = body;
   const apiKey =
     body.apiKeyConfig?.useApiKey && body.apiKeyConfig.apiKey
@@ -85,6 +86,7 @@ async function handleOpenWeatherRequest(body: CustomApiPayload) {
 
   // ✅ PROXY to perfect weather route (handles fallback + parsing)
   const baseUrl =
+    origin ||
     process.env.NEXT_PUBLIC_BASE_URL ||
     process.env.NEXT_PUBLIC_APP_URL ||
     process.env.NOVA_AGENT_BASE_URL ||
@@ -99,7 +101,33 @@ async function handleOpenWeatherRequest(body: CustomApiPayload) {
     })
   });
 
-  const weatherData = await weatherResponse.json();
+  const weatherContentType = weatherResponse.headers.get('content-type') || '';
+  const weatherRaw = await weatherResponse.text();
+  let weatherData: any = null;
+
+  if (weatherRaw.trim()) {
+    if (weatherContentType.includes('application/json')) {
+      try {
+        weatherData = JSON.parse(weatherRaw);
+      } catch {
+        return NextResponse.json(
+          {
+            error: 'Weather proxy returned invalid JSON',
+            details: weatherRaw.slice(0, 300),
+          },
+          { status: 502 }
+        );
+      }
+    } else {
+      return NextResponse.json(
+        {
+          error: 'Weather proxy returned non-JSON content',
+          details: weatherRaw.slice(0, 300),
+        },
+        { status: 502 }
+      );
+    }
+  }
   
   return NextResponse.json({
     success: weatherResponse.ok,

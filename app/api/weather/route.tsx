@@ -20,7 +20,15 @@ type WeatherPayload = {
 async function parseResponseSafely(response: Response) {
   const contentType = response.headers.get('content-type') || '';
   if (contentType.includes('application/json')) {
-    return response.json();
+    const raw = await response.text();
+    if (!raw.trim()) {
+      throw new Error(`Upstream weather provider returned an empty JSON response (${response.status})`);
+    }
+    try {
+      return JSON.parse(raw);
+    } catch {
+      throw new Error(`Upstream weather provider returned invalid JSON (${response.status})`);
+    }
   }
   const raw = await response.text();
   throw new Error(

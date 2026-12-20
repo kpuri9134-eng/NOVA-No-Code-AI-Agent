@@ -8,7 +8,6 @@ import {
   Gem,
   Headphones,
   LayoutDashboard,
-  MessageCircle,
   User2,
   WalletCards,
   Menu
@@ -41,7 +40,6 @@ type MenuOption = {
 
 const Menuoptions: MenuOption[] = [
   { name: 'Dashboard', url: '/dashboard', icon: LayoutDashboard },
-  { name: 'Chats', url: '/dashboard/chats', icon: MessageCircle },
   { name: 'AI Agents', url: '/dashboard/ai-agents', icon: Headphones },
   { name: 'Data', url: '/dashboard/data', icon: Database },
   { name: 'Pricing', url: '/dashboard/pricing', icon: WalletCards },

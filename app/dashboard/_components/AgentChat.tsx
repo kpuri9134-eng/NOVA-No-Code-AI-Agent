@@ -100,6 +100,25 @@ function extractWeatherLocation(value: string) {
     .trim();
 }
 
+async function parseResponsePayload(response: Response) {
+  const contentType = response.headers.get("content-type") || "";
+  const rawText = await response.text();
+
+  if (!rawText.trim()) {
+    return { payload: null, contentType };
+  }
+
+  if (contentType.includes("application/json")) {
+    try {
+      return { payload: JSON.parse(rawText), contentType };
+    } catch {
+      throw new Error("Agent API returned invalid JSON.");
+    }
+  }
+
+  return { payload: { raw: rawText }, contentType };
+}
+
 export default function AgentChat({ agentId, className = "" }: AgentChatProps) {
   const { userDetail } = useContext(UserDetailContext);
   const { isAuthenticated } = useConvexAuth();
@@ -561,9 +580,13 @@ export default function AgentChat({ agentId, className = "" }: AgentChatProps) {
           }),
         });
 
-    const result = await response.json();
+    const { payload: result } = await parseResponsePayload(response);
     if (!response.ok) {
-      throw new Error(result.error || `Failed to call ${toolConfig.name}`);
+      throw new Error(result?.error || `Failed to call ${toolConfig.name}`);
+    }
+
+    if (!result) {
+      throw new Error(`${toolConfig.name} returned an empty response`);
     }
 
     const payload = result.data ?? result;
@@ -586,9 +609,13 @@ export default function AgentChat({ agentId, className = "" }: AgentChatProps) {
       }),
     });
 
-    const result = await response.json();
+    const { payload: result } = await parseResponsePayload(response);
     if (!response.ok) {
-      throw new Error(result.error || "Unable to get an agent response");
+      throw new Error(result?.error || "Unable to get an agent response");
+    }
+
+    if (!result) {
+      throw new Error("Agent response was empty");
     }
 
     const reply = result.message || "No response received.";
