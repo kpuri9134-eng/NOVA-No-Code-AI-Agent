@@ -2,7 +2,8 @@
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&duration=2800&pause=900&color=A855F7&background=00000000&center=true&vCenter=true&width=700&lines=%E2%9A%A1+Visual+n8n-Style+AI+Workflow+Builder;%F0%9F%A4%96+Drag+%E2%80%A2+Connect+%E2%80%A2+Automate+%E2%80%A2+Deploy;%F0%9F%94%8C+Custom+REST+APIs+%2B+OpenAI+%2B+Maps+%2B+Weather;%F0%9F%92%BB+Export+Clean+JSON%2C+JS%2C+TS+%26+Python+Code" alt="NOVA Animated Typing" />
 </p>
 <p align="center">
-  <img src="/public/logo.svg" alt="NOVA Logo" width="160" />
+<img width="988" height="423" alt="Screenshot 2026-12-20 101211" src="https://github.com/user-attachments/assets/1a96812e-becf-4cb6-a8f8-0fb4b3338568" />
+
 </p>
 
 <h1 align="center">NOVA — No-Code Virtual Agents Platform</h1>
